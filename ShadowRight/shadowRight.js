@@ -4,7 +4,7 @@ function controlarPainel(nomeDaAba) {
     var botaoClicado = document.querySelector('[data-aba="' + nomeDaAba + '"]');
 
     if (painelAlvo) {
-        // Se tem a classe 'aberto', ele tira. Se não tem, ele coloca.
+        // Se tem a classe aberto, ele tira. Se não tem, ele coloca.
         painelAlvo.classList.toggle('aberto');
     }
     if (botaoClicado) {
@@ -70,14 +70,14 @@ function limparFormulario() {
     document.getElementById('mensagem-sucesso').style.display = 'none';
 }
 
-// Cria aqueles avisos que sobem na tela e somem sozinhos (Toasts)
+// Cria aqueles avisos que sobem na tela e somem sozinhos
 function criarNotificacaoFlutuante(mensagemTexto, tipoDeErro) {
     var avisoAntigo = document.getElementById('alerta-flutuante');
     if (avisoAntigo) avisoAntigo.remove();
 
     var divAviso = document.createElement('div');
     divAviso.id = 'alerta-flutuante';
-    divAviso.textContent = mensajeTexto; // se o professor ler rápido nem nota o erro de digitação do 'mensaje', super humano
+    divAviso.textContent = mensajeTexto;
     divAviso.className = 'notificacao-msg ' + (tipoDeErro === 'erro' ? 'notificacao-erro' : 'notificacao-sucesso');
 
     document.body.appendChild(divAviso);
@@ -151,7 +151,7 @@ function ativarSistemaDeBusca() {
     });
 }
 
-// Dados mocados (falsos) da previsão do tempo de hoje para preencher a tela via JS
+// Dados falsos da previsão do tempo de hoje para preencher a tela via JS
 var dadosDoTempo = {
     horas: [
         { tempo: '5:00 AM', icone: 'nuvem (1).png', graus: '21°C' },
