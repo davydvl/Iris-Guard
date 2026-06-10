@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IrisGuard - Radar de Segurança</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./ShadowLeft/shadowLeft.css" />
+  <link rel="icon" type="image/png" href="IrisGuardLogo.png">
+</head>
+<body>
+
+<div id="area-do-mapa">
+  <img id="mapa-recife-img" src="./assets/Captura de tela 2026-05-31 143912.png" alt="Mapa de Recife" />
+
+  <div class="marcador-mapa ponto-enchente" style="top:54%;left:38%;">
+    <img src="./assets/IconWhite/alagamento-white.png" class="icone-do-marcador" />
+  </div>
+  <div class="marcador-mapa ponto-desabamento" style="top:35%;left:22%;">
+    <img src="./assets/IconWhite/desabamento-white.png" class="icone-do-marcador" />
+  </div>
+  <div class="marcador-mapa ponto-abrigo" style="top:62%;left:60%;">
+    <img src="./assets/IconWhite/AbrigoSeguro.png" class="icone-do-marcador" />
+  </div>
+
+  <div id="barra-pesquisa">
+    <img src="./assets/IconWhite/procurar (1).png" class="icone-lupa" alt="buscar" />
+    <input type="text" id="campo-busca" placeholder="Buscar endereço ou zona de risco..." />
+  </div>
+
+  <div id="botoes-zoom">
+    <button class="btn-zoom" id="btn-aumentar-zoom" title="Aproximar">
+      <img src="./assets/IconWhite/ampliar (1).png" alt="+" />
+    </button>
+    <button class="btn-zoom" id="btn-diminuir-zoom" title="Afastar">
+      <img src="./assets/IconWhite/diminuir-o-zoom (1).png" alt="-" />
+    </button>
+  </div>
+</div>
+
+<nav id="menu-topo">
+  <div class="logo-area">
+    <img src="./assets/Iris Guard.png" alt="IrisGuard Logo" class="imagem-logo" />
+    <span class="nome-do-projeto">IrisGuard</span>
+  </div>
+
+  <ul class="links-menu">
+    <li><button class="aba-botao" data-aba="inicio" onclick="controlarPainel('inicio')">Central</button></li>
+    <li><button class="aba-botao" data-aba="formulario" onclick="controlarPainel('formulario')">Reportar</button></li>
+    <li><button class="aba-botao" data-aba="clima" onclick="controlarPainel('clima')">Previsão</button></li>
+    <li><button class="aba-botao" data-aba="alertas" onclick="controlarPainel('alertas')">Zonas Seguras</button></li>
+  </ul>
+
+  <div class="menu-lado-direito">
+    <button id="btn-urgencia-sos" onclick="acionarAjudaSos()">
+      <img src="./assets/IconWhite/trovoada (1).png" alt="sos" />
+      Chamar Socorro
+    </button>
+    <div class="bloco-usuario" onclick="mostrarJanelaEquipe()" style="cursor:pointer;">
+      <img src="./assets/IconWhite/imagem-do-usuario-com-fundo-preto (1).png" alt="Usuário" />
+      <span>David</span>
+    </div>
+  </div>
+</nav>
+
+<div class="painel-lateral" id="aba-inicio">
+  <div class="topo-painel">
+    <h2 class="titulo-painel">Central IrisGuard</h2>
+    <button class="btn-fechar" onclick="controlarPainel('inicio')">✕</button>
+  </div>
+  <div class="conteudo-painel">
+    <div class="banner-destaque">
+      <img src="./assets/Imagem base1.png" alt="Chuva em Recife" class="foto-banner" />
+      <div class="tarja-status-seguranca">
+        <img src="./assets/IconWhite/proteger-o-risco-de-seguranca.png" alt="segurança" />
+        <div>
+          <span class="texto-status">SEGURANÇA</span>
+          <span class="porcentagem-status">74%</span>
+        </div>
+      </div>
+    </div>
+    <div class="texto-introducao">
+      <p>Bem-vindo ao <strong>IrisGuard</strong> — seu radar de segurança climática para Recife. Monitore zonas de risco, faça reports e solicite ajuda em tempo real.</p>
+      <div class="grade-estatisticas">
+        <div class="caixa-estatistica">
+          <img src="./assets/IconWhite/aquecer (1).png" alt="temp" />
+          <div>
+            <span class="valor-metrica">19°C</span>
+            <span class="nome-metrica">Temperatura</span>
+          </div>
+        </div>
+        <div class="caixa-estatistica">
+          <img src="./assets/IconWhite/pingos-de-chuva.png" alt="chuva" />
+          <div>
+            <span class="valor-metrica">85%</span>
+            <span class="nome-metrica">Umidade</span>
+          </div>
+        </div>
+        <div class="caixa-estatistica">
+          <img src="./assets/IconWhite/vento (1).png" alt="vento" />
+          <div>
+            <span class="valor-metrica">12km/h</span>
+            <span class="nome-metrica">Vento</span>
+          </div>
+        </div>
+        <div class="caixa-estatistica">
+          <img src="./assets/IconWhite/chuvas-de-nuvens-pesadas.png" alt="precipitação" />
+          <div>
+            <span class="valor-metrica">32.9mm</span>
+            <span class="nome-metrica">Precipitação</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="painel-lateral" id="aba-formulario">
+  <div class="topo-painel">
+    <h2 class="titulo-painel">Fazer Report</h2>
+    <button class="btn-fechar" onclick="controlarPainel('formulario')">✕</button>
+  </div>
+  <div class="conteudo-painel">
+    <div class="bloco-do-formulario" id="formulario-reportar">
+      <div class="campo-grupo">
+        <label class="rotulo-campo">Nome completo</label>
+        <input type="text" class="input-padrao" id="nomeUser" placeholder="Seu nome..." />
+      </div>
+      <div class="campo-grupo">
+        <label class="rotulo-campo">Idade</label>
+        <input type="number" class="input-padrao" id="idadeUser" placeholder="Sua idade..." min="1" max="120" />
+      </div>
+      <div class="campo-grupo">
+        <label class="rotulo-campo">Situação atual</label>
+        <select class="input-padrao select-customizado" id="comboEstado">
+          <option value="" disabled selected>Selecione sua situação...</option>
+          <option value="seguro">Estou em segurança</option>
+          <option value="risco">Estou em zona de risco</option>
+          <option value="abrigo">Preciso de abrigo</option>
+          <option value="ferido">Estou ferido</option>
+          <option value="desaparecido">Pessoa desaparecida</option>
+        </select>
+      </div>
+      <div class="campo-grupo">
+        <label class="rotulo-campo">Tipo de ocorrência</label>
+        <div class="opcoes-radio">
+          <label class="item-radio">
+            <input type="radio" name="tipoProblema" value="alagamento" />
+            <span class="botao-radio-fake">
+              <img src="./assets/IconWhite/alagamento-white.png" alt="alagamento" /> Alagamento
+            </span>
+          </label>
+          <label class="item-radio">
+            <input type="radio" name="tipoProblema" value="desabamento" />
+            <span class="botao-radio-fake">
+              <img src="./assets/IconWhite/desabamento-white.png" alt="desabamento" /> Desabamento
+            </span>
+          </label>
+          <label class="item-radio">
+            <input type="radio" name="tipoProblema" value="inundacao" />
+            <span class="botao-radio-fake">
+              <img src="./assets/IconWhite/casa-inundacao.png" alt="inundação" /> Inundação
+            </span>
+          </label>
+        </div>
+      </div>
+      <div class="campo-grupo">
+        <label class="rotulo-campo">Descrição</label>
+        <textarea class="input-padrao textarea-customizado" id="caixa-texto-descricao" placeholder="Descreva a situação com detalhes..."></textarea>
+      </div>
+      <button class="btn-enviar-dados" onclick="gravarOcorrencia()">
+        <img src="./assets/IconWhite/procurar (1).png" alt="enviar" /> Enviar Report
+      </button>
+    </div>
+
+    <div id="mensagem-sucesso" class="sucesso-container" style="display:none;">
+      <div class="circulo-marcador-sucesso">✓</div>
+      <h3>Report Enviado!</h3>
+      <p>Sua ocorrência foi registrada. A equipe de monitoramento foi notificada.</p>
+      <button class="btn-limpar-tudo" onclick="limparFormulario()">Novo Report</button>
+    </div>
+  </div>
+</div>
+
+<div class="painel-lateral" id="aba-clima">
+  <div class="topo-painel">
+    <h2 class="titulo-painel">Previsão p/ Hoje</h2>
+    <div class="tag-aviso-vermelho">
+      <img src="./assets/IconWhite/chuvas-de-nuvens-pesadas.png" alt="chuva" />
+      <span class="txt-alerta-forte">Fortes Chuvas</span>
+    </div>
+    <button class="btn-fechar" onclick="controlarPainel('clima')">✕</button>
+  </div>
+  <div class="conteudo-painel">
+    <img src="./assets/Imagem base1.png" alt="Chuva" class="foto-banner-clima" />
+    <div class="lista-horas-clima" id="listaHorasDoTempo"></div>
+    <div class="lista-detalhes-clima" id="listaDetalhesDoTempo"></div>
+  </div>
+</div>
+
+<div class="painel-lateral" id="aba-alertas">
+  <div class="topo-painel">
+    <h2 class="titulo-painel">Alertas Próximos</h2>
+    <button class="btn-fechar" onclick="controlarPainel('alertas')">✕</button>
+  </div>
+  <div class="conteudo-painel">
+    <p class="subtitulo-painel-texto">Zonas de riscos próximas da sua região.</p>
+
+    <div class="card-de-alerta" data-rua="Av. Marechal Mascarenhas de Moraes">
+      <img src="./assets/IconWhite/alagamento-white.png" alt="alagamento" class="circulo-icone-alerta estilo-enchente" />
+      <div class="corpo-do-card">
+        <div class="topo-do-card">
+          <span class="tag-tipo tag-cor-enchente">Alagamento</span>
+          <span class="texto-distancia">0.27km</span>
+        </div>
+        <span class="texto-rua">Av. Marechal Mascarenhas de Moraes</span>
+        <span class="texto-info-tempo">1h após a interrupção da chuva.</span>
+      </div>
+    </div>
+
+    <div class="card-de-alerta" data-rua="Avenida Recife">
+      <img src="./assets/IconWhite/desabamento-white.png" alt="desabamento" class="circulo-icone-alerta estilo-queda" />
+      <div class="corpo-do-card">
+        <div class="topo-do-card">
+          <span class="tag-tipo tag-cor-queda">Desabamento</span>
+          <span class="texto-distancia">2.5km</span>
+        </div>
+        <span class="texto-rua">Avenida Recife</span>
+        <span class="texto-info-tempo">Elevação de 5cm a cada 15 minutos.</span>
+      </div>
+    </div>
+
+    <div class="card-de-alerta" data-rua="Rua da Aurora">
+      <img src="./assets/IconWhite/casa-inundacao.png" alt="inundação" class="circulo-icone-alerta estilo-enchente" />
+      <div class="corpo-do-card">
+        <div class="topo-do-card">
+          <span class="tag-tipo tag-cor-enchente">Inundação</span>
+          <span class="texto-distancia">3.8km</span>
+        </div>
+        <span class="texto-rua">Rua da Aurora</span>
+        <span class="texto-info-tempo">Nível crítico atingido.</span>
+      </div>
+    </div>
+
+    <div class="linha-separadora"></div>
+
+    <h3 class="titulo-verde-abrigos">
+      <img src="./assets/IconWhite/AbrigoSeguro.png" alt="abrigo" />
+      Zonas Seguras
+    </h3>
+    <p class="subtitulo-painel-texto">Abrigos de segurança próximos da sua região.</p>
+
+    <div class="linha-do-abrigo">
+      <div class="ponto-status-verde"></div>
+      <div class="dados-do-abrigo">
+        <span class="tempo-estimado">Você está a 8 minutos do local.</span>
+        <span class="nome-local-abrigo">Ponto de Apoio: <a href="#">Ginásio de Esportes</a></span>
+      </div>
+    </div>
+
+    <div class="linha-do-abrigo">
+      <div class="ponto-status-verde"></div>
+      <div class="dados-do-abrigo">
+        <span class="tempo-estimado">Você está a 14 minutos do local.</span>
+        <span class="nome-local-abrigo">Ponto de Apoio: <a href="#">Igreja Católica</a></span>
+      </div>
+    </div>
+
+    <div class="linha-do-abrigo">
+      <div class="ponto-status-verde ponto-status-amarelo"></div>
+      <div class="dados-do-abrigo">
+        <span class="tempo-estimado">Você está a 22 minutos do local.</span>
+        <span class="nome-local-abrigo">Ponto de Apoio: <a href="#">Escola Municipal</a></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="fundo-modal-sos" class="tela-modal-escura" style="display:none;">
+  <div class="caixa-do-modal-sos">
+    <div class="circulo-icone-modal-sos">
+      <img src="./assets/IconWhite/trovoada (1).png" alt="socorro" class="img-icone-modal-sos" />
+    </div>
+    <h2 class="titulo-modal-sos">Pedido Enviado!</h2>
+    <p class="texto-modal-sos">
+      Seu pedido de socorro foi recebido pela Central.<br />
+      <strong>A ajuda está a caminho.</strong><br />
+      Permaneça em local seguro, evite áreas alagadas e aguarde a equipe de resgate.
+    </p>
+    <div class="barra-status-mobilizacao">
+      <span class="ponto-pulsante-verde"></span>
+      Equipes sendo mobilizadas...
+    </div>
+    <button class="btn-fechar-modal-sos" onclick="fecharJanelaSos()">Entendido, permanecer em segurança</button>
+  </div>
+</div>
+
+<div id="fundo-modal-grupo" class="tela-modal-escura" style="display:none;">
+  <div class="caixa-do-modal-sos" style="max-width:400px; border-color: #1e3448;">
+    <div class="circulo-icone-modal-sos" style="background:#1a3a5c; border-color: #1e3448;">
+      <img src="./assets/IconWhite/imagem-do-usuario-com-fundo-preto (1).png" alt="grupo" class="img-icone-modal-sos" />
+    </div>
+    <h2 class="titulo-modal-sos">Grupo IrisGuard</h2>
+    <p style="color:#7a9bb5;font-size:0.78rem;margin-bottom:16px;">Membros do projeto</p>
+
+    <div id="caixa-lista-integrantes"></div>
+
+    <button class="btn-fechar-modal-sos" style="background:#162030; border-color:#1e3448;" onclick="fecharJanelaEquipe()">Fechar</button>
+  </div>
+</div>
+
+<script src="./ShadowRight/shadowRight.js"></script>
+</body>
+</html>
